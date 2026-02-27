@@ -84,12 +84,7 @@ export default function About() {
                             >
                                 GitHub Profile →
                             </a>
-                            <a
-                                href="mailto:darpangiri5@gmail.com"
-                                className="btn btn-outline"
-                            >
-                                Email Me
-                            </a>
+                            
                         </div>
                     </div>
                 </div>
