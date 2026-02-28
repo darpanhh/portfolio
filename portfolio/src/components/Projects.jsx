@@ -2,14 +2,7 @@ import { useEffect, useRef } from 'react'
 import './Projects.css'
 
 const projects = [
-    {
-        title: 'Krishi Sahayogi',
-        emoji: '🌾',
-        desc: 'AI-powered agricultural platform empowering farmers with intelligent insights, crop disease detection, marketplace, weather forecasting, and drone services.',
-        tags: ['Python', 'AI/ML', 'Deep Learning', 'Full Stack'],
-        link: 'https://github.com/darpanhh',
-        featured: true,
-    },
+
     {
         title: 'Customer Churn Prediction',
         emoji: '🧠',
