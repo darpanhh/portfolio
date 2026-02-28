@@ -17,7 +17,7 @@ const projects = [
         desc: 'Comprehensive EDA on 10,000+ apps using Python, Pandas, Matplotlib & Seaborn — uncovering insights about ratings, categories, and market trends.',
         tags: ['Pandas', 'Seaborn', 'EDA', 'Matplotlib'],
         link: 'https://github.com/darpanhh/eda',
-        featured: false,
+        featured: true,
     },
     {
         title: 'Price Prediction Model',
@@ -33,7 +33,7 @@ const projects = [
         desc: 'Machine learning project using K-Means clustering to segment customers based on behavior and demographics — enabling targeted marketing strategies.',
         tags: ['K-Means', 'scikit-learn', 'Python', 'EDA'],
         link: 'https://github.com/darpanhh/Customer-Segmentation',
-        featured: false,
+        featured: true,
     },
     {
         title: 'EDA on IMDB',
