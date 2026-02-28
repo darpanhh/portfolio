@@ -20,20 +20,20 @@ const projects = [
         featured: true,
     },
     {
-        title: 'Price Prediction Model',
-        emoji: '💰',
-        desc: 'Machine learning model for price prediction using regression techniques with feature engineering, cross-validation, and accuracy optimization.',
-        tags: ['scikit-learn', 'Python', 'Regression', 'ML'],
-        link: 'https://github.com/darpanhh/Price-Prediction',
-        featured: false,
-    },
-    {
         title: 'Customer Segmentation',
         emoji: '🎯',
         desc: 'Machine learning project using K-Means clustering to segment customers based on behavior and demographics — enabling targeted marketing strategies.',
         tags: ['K-Means', 'scikit-learn', 'Python', 'EDA'],
         link: 'https://github.com/darpanhh/Customer-Segmentation',
         featured: true,
+    },
+    {
+        title: 'Price Prediction Model',
+        emoji: '💰',
+        desc: 'Machine learning model for price prediction using regression techniques with feature engineering, cross-validation, and accuracy optimization.',
+        tags: ['scikit-learn', 'Python', 'Regression', 'ML'],
+        link: 'https://github.com/darpanhh/Price-Prediction',
+        featured: false,
     },
     {
         title: 'EDA on IMDB',
