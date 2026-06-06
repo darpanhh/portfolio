@@ -2,15 +2,6 @@ import { useEffect, useRef } from 'react'
 import './Projects.css'
 
 const projects = [
-
-    {
-        title: 'Customer Churn Prediction',
-        emoji: '🧠',
-        desc: 'ANN model to predict customer churn using TensorFlow/Keras with data preprocessing, feature engineering, and a deployment-ready pipeline.',
-        tags: ['TensorFlow', 'Keras', 'ANN', 'Python'],
-        link: 'https://github.com/darpanhh/ANN',
-        featured: true,
-    },
     {
         title: 'Google Play Store Analytics',
         emoji: '📊',
@@ -20,29 +11,45 @@ const projects = [
         featured: true,
     },
     {
+        title: 'Email Spam Detection',
+        emoji: '📧',
+        desc: 'ML-powered spam classifier achieving 97% accuracy using Naive Bayes with TF-IDF vectorization and advanced NLP preprocessing. Deployed with Streamlit for real-time email/SMS classification.',
+        tags: ['Naive Bayes', 'TF-IDF', 'Streamlit', 'NLTK'],
+        link: 'https://github.com/darpanhh/Email-spam-detection',
+        featured: true,
+    },
+    {
+        title: 'Plant Disease Detection',
+        emoji: '🌿',
+        desc: 'Deep learning CNN model for automated plant disease detection from leaf images. Built with TensorFlow/Keras and deployed via Streamlit for real-time predictions with image preprocessing.',
+        tags: ['TensorFlow', 'Keras', 'CNN', 'Streamlit'],
+        link: 'https://github.com/darpanhh/plant-disease-detection',
+        featured: true,
+    },
+    {
         title: 'Customer Segmentation',
         emoji: '🎯',
         desc: 'Machine learning project using K-Means clustering to segment customers based on behavior and demographics — enabling targeted marketing strategies.',
         tags: ['K-Means', 'scikit-learn', 'Python', 'EDA'],
         link: 'https://github.com/darpanhh/Customer-Segmentation',
-        featured: true,
-    },
-    {
-        title: 'Price Prediction Model',
-        emoji: '💰',
-        desc: 'Machine learning model for price prediction using regression techniques with feature engineering, cross-validation, and accuracy optimization.',
-        tags: ['scikit-learn', 'Python', 'Regression', 'ML'],
-        link: 'https://github.com/darpanhh/Price-Prediction',
         featured: false,
     },
     {
-        title: 'EDA on IMDB',
-        emoji: '🎬',
-        desc: 'Comprehensive exploratory data analysis on the IMDB dataset — uncovering trends in movie ratings, genres, revenue, and top-performing directors.',
-        tags: ['Pandas', 'Seaborn', 'Matplotlib', 'EDA'],
-        link: 'https://github.com/darpanhh/eda',
+        title: 'Customer Churn Prediction',
+        emoji: '🧠',
+        desc: 'ANN model to predict customer churn using TensorFlow/Keras with data preprocessing, feature engineering, and a deployment-ready pipeline.',
+        tags: ['TensorFlow', 'Keras', 'ANN', 'Python'],
+        link: 'https://github.com/darpanhh/ANN',
         featured: false,
     },
+    {
+        title: 'CV Management Database System',
+        emoji: '🗂️',
+        desc: 'Normalized relational database system for streamlining recruitment workflows. Built with MySQL and featuring optimized queries for filtering candidates by skills, experience, and certifications.',
+        tags: ['MySQL', 'DBMS', 'SQL', 'Database Design'],
+        link: 'https://github.com/darpanhh/DBMS-project',
+        featured: false,
+    }
 ]
 
 export default function Projects() {

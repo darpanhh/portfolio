@@ -17,13 +17,16 @@ const skillGroups = [
         icon: '🧠',
         skills: [
             { name: 'TensorFlow', icon: 'devicon-tensorflow-original colored' },
-            { name: 'scikit-learn', icon: 'devicon-python-plain colored' },
+            { name: 'scikit-learn', icon: 'fa fa-cube' },
             { name: 'Pandas', icon: 'devicon-pandas-plain colored brightness-high' },
             { name: 'NumPy', icon: 'devicon-numpy-plain colored' },
             { name: 'Matplotlib', icon: 'devicon-matplotlib-plain colored' },
-            { name: 'Seaborn', icon: 'devicon-python-plain colored' },
-            { name: 'BeautifulSoup', icon: 'devicon-python-plain colored' },
+            { name: 'Seaborn', icon: 'fa fa-chart-area' },
+            { name: 'BeautifulSoup', icon: 'fa fa-code' },
             { name: 'Plotly', icon: 'devicon-plotly-plain colored' },
+            { name: 'LangChain', icon: 'fa fa-chain' },
+            { name: 'LanGraph', icon: 'fa fa-diagram-project' },
+            { name: 'LangSmith', icon: 'fa fa-flask-vial' },
         ],
     },
     {
@@ -34,6 +37,7 @@ const skillGroups = [
             { name: 'Django', icon: 'devicon-django-plain brightness-high' },
             { name: 'Node.js', icon: 'devicon-nodejs-plain colored' },
             { name: 'Express.js', icon: 'devicon-express-original brightness-high' },
+            { name: 'FastAPI', icon: 'devicon-python-plain colored' },
         ],
     },
     {
@@ -44,6 +48,7 @@ const skillGroups = [
             { name: 'Docker', icon: 'devicon-docker-plain colored' },
             { name: 'Jupyter', icon: 'devicon-jupyter-plain colored' },
             { name: 'VS Code', icon: 'devicon-vscode-plain colored' },
+            { name: 'AWS', icon: 'devicon-amazonwebservices-plain-wordmark colored' },
         ],
     },
 ]
