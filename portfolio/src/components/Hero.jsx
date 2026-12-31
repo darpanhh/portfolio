@@ -9,18 +9,16 @@ export default function Hero() {
 
     const movePhoto = (event) => {
         if (!photoRef.current || event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-        const { left, top, width, height } = photoRef.current.getBoundingClientRect()
+        const { left, width, height } = photoRef.current.getBoundingClientRect()
         const x = (event.clientX - left) / width - 0.5
         const y = (event.clientY - top) / height - 0.5
         photoRef.current.style.setProperty('--photo-x', `${x * 10}px`)
-        photoRef.current.style.setProperty('--photo-y', `${y * 10}px`)
         photoRef.current.style.setProperty('--photo-rotate-x', `${-y * 5}deg`)
         photoRef.current.style.setProperty('--photo-rotate-y', `${x * 7}deg`)
     }
 
     const resetPhoto = () => {
         photoRef.current?.style.setProperty('--photo-x', '0px')
-        photoRef.current?.style.setProperty('--photo-y', '0px')
         photoRef.current?.style.setProperty('--photo-rotate-x', '0deg')
         photoRef.current?.style.setProperty('--photo-rotate-y', '0deg')
     }

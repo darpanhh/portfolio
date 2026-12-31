@@ -82,7 +82,7 @@
   transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 @media (hover: hover) {
-  .social-card:hover { transform: translateX(4px) translateZ(5px); }
-  .contact-form-wrap:hover { transform: perspective(1100px) rotateY(-.7deg) rotateX(.5deg) translateY(-3px); box-shadow: 0 22px 44px color-mix(in srgb, var(--navy) 16%, transparent); }
+  .social-card:hover { transform: translateX(4px); }
+  .contact-form-wrap:hover { transform: none; box-shadow: 0 22px 44px color-mix(in srgb, var(--navy) 16%, transparent); }
 }
 @media (hover: none) { .social-card:hover { transform: none; } }

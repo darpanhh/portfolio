@@ -53,7 +53,7 @@
   transform-style: preserve-3d;
   transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
-.theme-toggle:hover { border-color: var(--blue); box-shadow: 0 8px 16px rgba(0, 98, 255, .2); transform: perspective(500px) rotateX(8deg) translateY(-1px) translateZ(4px); }
+.theme-toggle:hover { border-color: var(--blue); box-shadow: 0 8px 16px rgba(0, 98, 255, .2); transform: none; }
 .theme-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 35%, transparent); outline-offset: 3px; }
 .hamburger:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 35%, transparent); outline-offset: 3px; }
 .theme-toggle-thumb {

@@ -28,7 +28,7 @@
 .avatar-card { transition: transform 220ms ease, box-shadow var(--transition); }
 .fact-item { transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition); }
 @media (hover: hover) {
-  .about-avatar-wrap:hover .avatar-card { transform: perspective(900px) rotateY(-3deg) rotateX(1.5deg) translateZ(8px); }
-  .fact-item:hover { transform: perspective(600px) rotateX(1deg) translateY(-2px) translateZ(4px); box-shadow: 0 8px 18px rgba(27, 53, 79, .12); }
+  .about-avatar-wrap:hover .avatar-card { transform: perspective(900px) rotateY(-3deg) rotateX(1.5deg); }
+  .fact-item:hover { transform: none; box-shadow: 0 8px 18px rgba(27, 53, 79, .12); }
 }
 @media (hover: none) { .about-avatar-wrap:hover .avatar-card, .fact-item:hover { transform: none; } }

@@ -26,5 +26,5 @@
 .footer-socials { perspective: 700px; }
 .footer-social { transform-style: preserve-3d; transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition); }
 @media (hover: hover) {
-  .footer-social:hover { transform: perspective(500px) rotateY(-8deg) translateY(-3px) translateZ(5px); box-shadow: 0 9px 18px rgba(5, 16, 29, .25); }
+  .footer-social:hover { transform: none; box-shadow: 0 9px 18px rgba(5, 16, 29, .25); }
 }

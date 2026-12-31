@@ -37,7 +37,6 @@
 .hero-photo-wrap {
   grid-area: image;
   --photo-x: 0px;
-  --photo-y: 0px;
   --photo-rotate-x: 0deg;
   --photo-rotate-y: 0deg;
   position: relative;
@@ -63,7 +62,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: translate3d(var(--photo-x), var(--photo-y), 12px) scale(1.035);
+  transform: translate3d(var(--photo-x), 0, 12px) scale(1.035);
   transition: transform .45s cubic-bezier(.2, .8, .2, 1), filter .25s ease;
 }
 .app[data-theme='dark'] .hero-photo-card img { filter: brightness(.82) saturate(.88) contrast(1.05); }
