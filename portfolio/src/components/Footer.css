@@ -1,158 +1,30 @@
-.footer {
-    background: var(--bg-primary);
-    border-top: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-    padding: 80px 0 40px;
+.footer { padding: 58px 0 24px; color: var(--ink-soft); background: var(--navy); }
+.footer-glow { display: none; }
+.footer-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; }
+.footer-brand { max-width: 410px; min-width: 0; }
+.footer-tagline { color: var(--ink-soft); font-size: .95rem; line-height: 1.7; }
+.footer-tagline::before { content: 'Darpan Giri'; display: block; margin-bottom: 8px; color: var(--ink); font-size: 1.15rem; font-weight: 700; letter-spacing: -.03em; }
+.footer-socials { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 8px; }
+.footer-social { display: grid; width: 42px; height: 42px; place-items: center; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 7px; transition: color var(--transition), border-color var(--transition), background var(--transition); }
+.footer-social:hover { color: var(--navy); border-color: var(--blue); background: var(--blue); }
+.footer-social:focus-visible, .back-to-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.footer-divider { grid-column: 1 / -1; height: 1px; background: var(--line); }
+.footer-bottom { display: flex; min-width: 0; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-copy { color: var(--ink-muted); font-size: .72rem; overflow-wrap: anywhere; }
+.footer-copy span { color: var(--ink-soft); font-weight: 700; }
+.back-to-top { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); background: transparent; font-size: .72rem; font-weight: 700; transition: color var(--transition); }
+.back-to-top:hover { color: var(--blue); }
+
+@media (max-width: 620px) {
+  .footer { padding: 44px 0 22px; }
+  .footer-content { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .footer-socials { grid-row: 2; justify-content: flex-start; }
+  .footer-divider { grid-row: 3; }
+  .footer-bottom { grid-row: 4; align-items: flex-start; flex-direction: column; gap: 10px; }
 }
 
-.footer-glow {
-    position: absolute;
-    bottom: -100px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 800px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(230, 57, 70, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.footer-content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.footer-brand {
-    margin-bottom: 32px;
-}
-
-.footer-logo {
-    font-size: 1.8rem;
-    font-weight: 800;
-    font-family: 'Fira Code', monospace;
-    color: var(--text-primary);
-    display: inline-block;
-    margin-bottom: 16px;
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-.footer-logo .logo-bracket {
-    color: var(--accent);
-}
-
-.footer-tagline {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    max-width: 400px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-.footer-socials {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 48px;
-}
-
-.footer-social {
-    width: 44px;
-    height: 44px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-    transition: var(--transition);
-}
-
-.footer-social:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-    transform: translateY(-4px) scale(1.1);
-    box-shadow: 0 8px 20px var(--accent-glow);
-}
-
-.footer-divider {
-    width: 100%;
-    max-width: 1000px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-    margin-bottom: 32px;
-}
-
-.footer-bottom {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.footer-copy {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.footer-copy span {
-    color: var(--text-primary);
-    font-weight: 600;
-}
-
-.back-to-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 24px;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    transition: var(--transition);
-}
-
-.back-to-top:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.back-to-top svg {
-    transition: transform 0.3s ease;
-}
-
-.back-to-top:hover svg {
-    transform: translateY(-3px);
-}
-
-@media (max-width: 768px) {
-    .footer {
-        padding: 60px 0 30px;
-    }
-
-    .footer-bottom {
-        flex-direction: column-reverse;
-        gap: 32px;
-    }
-
-    .footer-logo {
-        font-size: 1.5rem;
-    }
-
-    .footer-tagline {
-        font-size: 0.9rem;
-        padding: 0 20px;
-    }
+.footer-socials { perspective: 700px; }
+.footer-social { transform-style: preserve-3d; transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition); }
+@media (hover: hover) {
+  .footer-social:hover { transform: perspective(500px) rotateY(-8deg) translateY(-3px) translateZ(5px); box-shadow: 0 9px 18px rgba(5, 16, 29, .25); }
 }

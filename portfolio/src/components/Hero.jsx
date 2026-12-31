@@ -1,86 +1,46 @@
-import { useState, useEffect } from 'react'
+import { useRef } from 'react'
 import './Hero.css'
-
-const roles = ['Data Scientist', 'Full Stack Developer', 'AI/ML Enthusiast']
+import profilePhoto from '../assets/profile.jpeg'
+import resumePdf from '../../cv.pdf'
 
 export default function Hero() {
-    const [roleIndex, setRoleIndex] = useState(0)
-    const [displayed, setDisplayed] = useState('')
-    const [deleting, setDeleting] = useState(false)
-    const [charIndex, setCharIndex] = useState(0)
+    const photoRef = useRef(null)
+    const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
-    useEffect(() => {
-        const current = roles[roleIndex]
-        let timeout
+    const movePhoto = (event) => {
+        if (!photoRef.current || event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const { left, top, width, height } = photoRef.current.getBoundingClientRect()
+        const x = (event.clientX - left) / width - 0.5
+        const y = (event.clientY - top) / height - 0.5
+        photoRef.current.style.setProperty('--photo-x', `${x * 10}px`)
+        photoRef.current.style.setProperty('--photo-y', `${y * 10}px`)
+        photoRef.current.style.setProperty('--photo-rotate-x', `${-y * 5}deg`)
+        photoRef.current.style.setProperty('--photo-rotate-y', `${x * 7}deg`)
+    }
 
-        if (!deleting && charIndex < current.length) {
-            timeout = setTimeout(() => {
-                setDisplayed(current.slice(0, charIndex + 1))
-                setCharIndex(c => c + 1)
-            }, 70)
-        } else if (!deleting && charIndex === current.length) {
-            timeout = setTimeout(() => setDeleting(true), 1800)
-        } else if (deleting && charIndex > 0) {
-            timeout = setTimeout(() => {
-                setDisplayed(current.slice(0, charIndex - 1))
-                setCharIndex(c => c - 1)
-            }, 40)
-        } else if (deleting && charIndex === 0) {
-            setDeleting(false)
-            setRoleIndex(i => (i + 1) % roles.length)
-        }
-        return () => clearTimeout(timeout)
-    }, [charIndex, deleting, roleIndex])
-
-    const scrollTo = (id) => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const resetPhoto = () => {
+        photoRef.current?.style.setProperty('--photo-x', '0px')
+        photoRef.current?.style.setProperty('--photo-y', '0px')
+        photoRef.current?.style.setProperty('--photo-rotate-x', '0deg')
+        photoRef.current?.style.setProperty('--photo-rotate-y', '0deg')
     }
 
     return (
         <section id="hero" className="hero">
-            {/* Animated particles */}
-            <div className="particles" aria-hidden="true">
-                {Array.from({ length: 20 }).map((_, i) => (
-                    <span key={i} className="particle" style={{ '--i': i }} />
-                ))}
-            </div>
-
-            <div className="hero-grid-bg" aria-hidden="true" />
-
             <div className="container hero-content">
-                <div className="hero-badge fade-up visible">
-                    <span className="badge-dot" /> Available for opportunities
+                <div className="hero-copy">
+                    <p className="hero-eyebrow hero-enter hero-enter-1">Hello, I&apos;m Darpan <span aria-hidden="true">👋</span></p>
+                    <h1 className="hero-title hero-enter hero-enter-2">Full Stack<br />Developer &amp; <em>AI/ML Engineer</em></h1>
+                    <p className="hero-desc hero-enter hero-enter-3">I build AI-powered products end to end from training models to shipping and deploying the APIs and interfaces around them. I work across data science, machine learning, and full-stack development as an AWS Certified Solutions Architect studying Computer Engineering at IOE Pulchowk Campus.</p>
+                    <div className="hero-actions hero-enter hero-enter-4">
+                        <button className="btn btn-primary" onClick={() => scrollTo('projects')}>View my work</button>
+                        <a className="btn btn-outline" href={resumePdf} download="Darpan-Giri-CV.pdf">Download CV</a>
+                    </div>
                 </div>
+                <div className="hero-photo-wrap hero-enter hero-enter-photo" ref={photoRef} onPointerMove={movePhoto} onPointerLeave={resetPhoto}>
+                    <div className="hero-photo-card"><img src={profilePhoto} alt="Darpan Giri" /></div>
 
-                <h1 className="hero-title fade-up visible delay-1">
-                    Hi, I'm <span className="name-highlight">Darpan Giri</span>
-                </h1>
-
-                <div className="hero-role fade-up visible delay-2">
-                    <span className="role-prefix">I'm a </span>
-                    <span className="role-text">{displayed}<span className="cursor">|</span></span>
                 </div>
-
-                <p className="hero-desc fade-up visible delay-3">
-                    Passionate CS student from <span className="flag">🇳🇵 Nepal</span> turning complex problems into
-                    elegant solutions through <em>code</em> and <em>data-driven insights</em>.
-                    27+ repositories & growing every day.
-                </p>
-
-                <div className="hero-actions fade-up visible delay-4">
-                    <button className="btn btn-primary" onClick={() => scrollTo('projects')}>
-                        View Projects →
-                    </button>
-                    <button className="btn btn-outline" onClick={() => scrollTo('contact')}>
-                        Contact Me
-                    </button>
-                </div>
-
-                
-            </div>
-
-            <div className="hero-scroll-hint" onClick={() => scrollTo('about')}>
-                <div className="scroll-dot" />
             </div>
         </section>
     )

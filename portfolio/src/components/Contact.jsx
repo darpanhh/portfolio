@@ -1,21 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 import './Contact.css'
-import portfolioPhoto from '../assets/portfolio.jpeg'
+import profilePhoto from '../assets/profile.jpeg'
 
 const socials = [
+    {
+        name: 'Email',
+        icon: '✉',
+        handle: 'darpangiri5@gmail.com',
+        link: 'mailto:darpangiri5@gmail.com',
+        desc: 'Send an email',
+    },
+    // {
+    //     name: 'Phone',
+    //     icon: '☎',
+    //     handle: '+977 9749364386',
+    //     link: 'tel:+9779749364386',
+    //     desc: 'Call or message',
+    // },
     {
         name: 'GitHub',
         icon: '🐙',
         handle: '@darpanhh',
         link: 'https://github.com/darpanhh',
-        desc: '32+ repositories',
+        desc: 'Explore projects',
     },
     {
         name: 'LinkedIn',
         icon: '💼',
         handle: 'Darpan Giri',
         link: 'https://www.linkedin.com/in/darpan-giri-3a1696302/',
-        desc: 'Connect professionally',
+        desc: 'Professional profile',
     },
 ]
 
@@ -71,19 +85,16 @@ export default function Contact() {
                     {/* Left: info + socials */}
                     <div className="contact-info fade-up delay-1">
                         <div className="contact-intro">
-                            <div className="contact-avatar"><img src={portfolioPhoto} alt="Darpan Giri" className="avatar-photo" /></div>
+                            <div className="contact-avatar"><img src={profilePhoto} alt="Darpan Giri" className="avatar-photo" /></div>
                             <div>
                                 <h3>Darpan Giri</h3>
-                                <p>CS Student · AI/ML · Full Stack</p>
-                                <span className="available-tag">
-                                    <span className="avail-dot" /> Open to opportunities
-                                </span>
+                                <p>Full-stack developer · AI/ML engineer · Data scientist</p>
+                                {/* <span className="available-tag">Surkhet, Nepal</span> */}
                             </div>
                         </div>
 
                         <p className="contact-blurb">
-                            I'm passionate about building things that matter. Whether it's a data science
-                            collaboration, an open-source project, or a full-stack application — I'm in!
+                            I build tech products end to end from coding to deployment to cloud services.
                         </p>
 
                         <div className="socials-list">
@@ -118,7 +129,7 @@ export default function Contact() {
                                 <label htmlFor="name">Your Name</label>
                                 <input
                                     id="name" name="name" type="text"
-                                    placeholder="John Doe"
+                                    placeholder="Ram Prasad"
                                     value={form.name}
                                     onChange={handleChange}
                                     required
@@ -129,7 +140,7 @@ export default function Contact() {
                                 <label htmlFor="email">Email Address</label>
                                 <input
                                     id="email" name="email" type="email"
-                                    placeholder="john@example.com"
+                                    placeholder="ram@gmail.com"
                                     value={form.email}
                                     onChange={handleChange}
                                     required
