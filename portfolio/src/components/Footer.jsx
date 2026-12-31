@@ -2,14 +2,6 @@ import './Footer.css'
 
 const year = new Date().getFullYear()
 
-const navLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Contact', href: '#contact' },
-]
-
 const socials = [
     {
         label: 'GitHub',
@@ -52,10 +44,6 @@ const socials = [
 ]
 
 export default function Footer() {
-    const scrollTo = (href) => {
-        document.getElementById(href.substring(1))?.scrollIntoView({ behavior: 'smooth' })
-    }
-
     const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
     return (
@@ -65,7 +53,7 @@ export default function Footer() {
                 <div className="footer-content">
                     <div className="footer-brand">
                         <p className="footer-tagline">
-                            Building digital experiences with precision and passion.
+                            I may not be the best, but I'll always strive to be the best version of myself.
                         </p>
                     </div>
 
@@ -89,14 +77,14 @@ export default function Footer() {
 
                     <div className="footer-bottom">
                         <p className="footer-copy">
-                            © {year} <span>Darpan Giri</span>. All rights reserved.
+                            © 2027 <span>Darpan Giri</span>. All rights reserved.
                         </p>
-                        <button className="back-to-top" onClick={scrollTop} aria-label="Back to top">
+                        {/* <button className="back-to-top" onClick={scrollTop} aria-label="Back to top">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="m18 15-6-6-6 6" />
                             </svg>
                             <span>Back to Top</span>
-                        </button>
+                        </button> */}
                     </div>
                 </div>
             </div>
